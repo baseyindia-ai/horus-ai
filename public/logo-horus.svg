@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <rect width="200" height="200" rx="24" fill="#B22222"/>
+  <!-- Stylized H for Horus with upward arrow motif -->
+  <text x="100" y="130" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="120" fill="#FFF2DF" letter-spacing="-4">H</text>
+  <!-- Small "by Basey India" arc below -->
+  <text x="100" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="16" fill="#FFF2DF" opacity="0.8" letter-spacing="3">BASEY INDIA</text>
+</svg>

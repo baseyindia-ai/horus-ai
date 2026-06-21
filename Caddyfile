@@ -1,0 +1,38 @@
+# =============================================================
+# Horus AI — Caddy Reverse Proxy Configuration
+# Local development: http only (auto-HTTPS disabled)
+# Production: replace localhost with your domain for auto-SSL
+# =============================================================
+
+# Local development — disable HTTPS
+{
+	auto_https off
+}
+
+# Main app — Horus AI dashboard
+:80 {
+	# Proxy n8n at /n8n subpath
+	handle_path /n8n/* {
+		reverse_proxy n8n:5678
+	}
+
+	# Proxy n8n webhooks
+	handle_path /webhook/* {
+		reverse_proxy n8n:5678
+	}
+
+	handle_path /webhook-test/* {
+		reverse_proxy n8n:5678
+	}
+
+	# Everything else → Next.js app
+	handle {
+		reverse_proxy horus-app:3000
+	}
+
+	# Logging
+	log {
+		output stdout
+		format console
+	}
+}
